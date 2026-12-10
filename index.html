@@ -81,8 +81,10 @@ h2::before{content:"";width:5px;height:.9em;background:var(--pink);flex:none}
 .card{background:#fff;border:2px solid var(--ink);display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
 .card:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ink)}
 .thumb{display:block;aspect-ratio:4/3;overflow:hidden;border-bottom:2px solid var(--ink);background:var(--paper)}
-.thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
-.card:hover .thumb img{transform:scale(1.05)}
+.credit{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.04em;padding:5px 14px;border-bottom:2px solid var(--ink);background:#fff;color:#555}
+.thumb img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .4s}
+.card:hover .credit{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.04em;padding:5px 14px;border-bottom:2px solid var(--ink);background:#fff;color:#555}
+.thumb img{transform:scale(1.05)}
 .thumb.none{display:flex;align-items:center;justify-content:center;font-family:'DM Serif Display',serif;font-size:64px}
 .t-capture{background:var(--teal-light);color:var(--teal)} .t-make{background:var(--pink-light);color:var(--pink)}
 .t-type{background:var(--purple-light);color:var(--purple)} .t-compose{background:var(--blue-light);color:var(--blue)}
@@ -243,6 +245,8 @@ footer{margin:56px 0 0;padding:22px 0 40px;border-top:3px solid var(--ink);font-
       <h2 style="margin-bottom:14px">About</h2>
       <p>These resources were written by <strong>Heidi Stokes</strong>, an artist and digital skills lecturer at UAL with an MA Fine Art from Central Saint Martins. Her practice works across sound, image, language and AI.</p>
       <p>The resources were built for and tested with fashion students. Each one breaks a digital technique into short, clear steps, starting from hands-on making.</p>
+      <p>Heidi wrote every lesson. The techniques, examples and teaching approach come from her own practice and classroom. She has learnt the basics of HTML, and built these pages in collaboration with AI (Claude, by Anthropic).</p>
+      <p>Student work is shown with thanks to the students named.</p>
       <p class="small"><a href="https://heidistokes.org.uk" target="_blank" rel="noopener">heidistokes.org.uk</a></p>
     </div>
   </section>
@@ -260,47 +264,47 @@ document.getElementById("bookBtn").href = bookingLink;
 
 let base = "https://hsstokes.github.io/";
 
-// stage, title, what it is, main link, extra links
+// stage, title, what it is, main link, extra links, example image, caption (student name)
 let resources = [
   // 01 CAPTURE
-  ["capture", "Photoshop & Research", "Get set up in Photoshop and start building research pages.", "Term-1-Introduction-to-Photoshop-Research/", [], "Term-1-Introduction-to-Photoshop-Research/images/ov-example-2.jpg"],
-  ["capture", "Editing Sketchbook Photos & Scans", "Straighten, crop and clean up photos and scans of your sketchbook.", "Editing-Sketchbook-Photos-Scans-in-Photoshop/", [], "Editing-Sketchbook-Photos-Scans-in-Photoshop/images/sketch-before-after.jpg"],
-  ["capture", "Cutting & Editing Objects", "Cut objects out of photos and edit them in Photoshop.", "hsstokes-Photoshop-Toolkit-Cutting-Editing-Objects/", [], "hsstokes-Photoshop-Toolkit-Cutting-Editing-Objects/demos/object-selection-demo.gif"],
-  ["capture", "Cutting, Editing & Creative Glitch", "Cut out, edit and glitch images, then document your progress.", "Photoshop-Rotation-Cutting-Editing-Creative-Glitch-Progress-Documentation/", [], "Photoshop-Rotation-Cutting-Editing-Creative-Glitch-Progress-Documentation/images/student-examples/juliette.png"],
-  ["capture", "Content-Aware Fill & Artist Reflection", "Remove and rebuild parts of an image, then reflect on an artist.", "Photoshop-Exercise-Content-Aware-Fill-Artist-Reflection/", [], "Photoshop-Exercise-Content-Aware-Fill-Artist-Reflection/images/step6-save-page.jpg"],
+  ["capture", "Photoshop & Research", "Get set up in Photoshop and start building research pages.", "Term-1-Introduction-to-Photoshop-Research/", [], "Term-1-Introduction-to-Photoshop-Research/images/ov-example-2.jpg", "Student: Yivette"],
+  ["capture", "Editing Sketchbook Photos & Scans", "Straighten, crop and clean up photos and scans of your sketchbook.", "Editing-Sketchbook-Photos-Scans-in-Photoshop/", [], "Editing-Sketchbook-Photos-Scans-in-Photoshop/images/sketch-before-after.jpg", ""],
+  ["capture", "Cutting & Editing Objects", "Cut objects out of photos and edit them in Photoshop.", "hsstokes-Photoshop-Toolkit-Cutting-Editing-Objects/", [], "hsstokes-Photoshop-Toolkit-Cutting-Editing-Objects/demos/object-selection-demo.gif", ""],
+  ["capture", "Cutting, Editing & Creative Glitch", "Cut out, edit and glitch images, then document your progress.", "Photoshop-Rotation-Cutting-Editing-Creative-Glitch-Progress-Documentation/", [], "Photoshop-Rotation-Cutting-Editing-Creative-Glitch-Progress-Documentation/images/student-examples/juliette.png", "Student: Juliette Prezi"],
+  ["capture", "Content-Aware Fill & Artist Reflection", "Remove and rebuild parts of an image, then reflect on an artist.", "Photoshop-Exercise-Content-Aware-Fill-Artist-Reflection/", [], "Photoshop-Exercise-Content-Aware-Fill-Artist-Reflection/images/step6-save-page.jpg", ""],
 
   // 02 MAKE
-  ["make", "Photocopier Experiments", "Photocopy and scan textures, then manipulate them digitally.", "Digital-Manipulation-of-Photocopier-Experiments/", [["Prep task", "Photocopier-Homework/"]], "Digital-Manipulation-of-Photocopier-Experiments/images/photocopier-example.jpg"],
-  ["make", "Tape Transfers & Displacement", "Make tape transfers, then move and displace elements in Photoshop.", "Digital-Manipulation-Moving-Elements-Displacement/", [["Prep task", "Homework-Make-Tape-Transfers/"]], ""],
-  ["make", "Monoprint & Digital Development", "Make black oil pastel monoprints and develop them digitally.", "Monoprint-Techniques-and-Digital-Development/", [["Prep task", "Black-Oil-Pastel-Monoprint/"]], "Monoprint-Techniques-and-Digital-Development/monoprint-example-student.jpg"],
-  ["make", "Stencils & Digital Brushes", "Turn hand-cut stencils and marks into custom Photoshop brushes.", "Creating-Stencils---Digital-Brushes/", [["Prep task", "digital_stencil_brush_preparation/"]], "Creating-Stencils---Digital-Brushes/example2.jpg"],
-  ["make", "Print Making with Fun Foam", "Make foam stamp prints and bring them into your pages.", "Print-Making-with-Fun-Foam/", [["Prep task", "HOMEWORK-Make-Your-Foam-Stamp-Prints/"]], "Print-Making-with-Fun-Foam/example-foam-print-2.jpg"],
-  ["make", "Making Links with Scanned Images", "Combine scanned images in Photoshop to build visual links.", "The-Art-of-Making-Links-with-Scanned-Images-Using-Photoshop/", [], ""],
+  ["make", "Photocopier Experiments", "Photocopy and scan textures, then manipulate them digitally.", "Digital-Manipulation-of-Photocopier-Experiments/", [["Prep task", "Photocopier-Homework/"]], "Digital-Manipulation-of-Photocopier-Experiments/images/photocopier-example.jpg", ""],
+  ["make", "Tape Transfers & Displacement", "Make tape transfers, then move and displace elements in Photoshop.", "Digital-Manipulation-Moving-Elements-Displacement/", [["Prep task", "Homework-Make-Tape-Transfers/"]], "local:images/tape.jpg", "Lesson preview"],
+  ["make", "Monoprint & Digital Development", "Make black oil pastel monoprints and develop them digitally.", "Monoprint-Techniques-and-Digital-Development/", [["Prep task", "Black-Oil-Pastel-Monoprint/"]], "Monoprint-Techniques-and-Digital-Development/monoprint-example-student.jpg", "Student: Jayjay (Jidapa)"],
+  ["make", "Stencils & Digital Brushes", "Turn hand-cut stencils and marks into custom Photoshop brushes.", "Creating-Stencils---Digital-Brushes/", [["Prep task", "digital_stencil_brush_preparation/"]], "Creating-Stencils---Digital-Brushes/example2.jpg", ""],
+  ["make", "Print Making with Fun Foam", "Make foam stamp prints and bring them into your pages.", "Print-Making-with-Fun-Foam/", [["Prep task", "HOMEWORK-Make-Your-Foam-Stamp-Prints/"]], "Print-Making-with-Fun-Foam/example-foam-print-2.jpg", "Student: Pritika"],
+  ["make", "Making Links with Scanned Images", "Combine scanned images in Photoshop to build visual links.", "The-Art-of-Making-Links-with-Scanned-Images-Using-Photoshop/", [], "local:images/links.jpg", "Lesson preview"],
 
   // 03 TYPE
-  ["type", "Handwriting to Digital Text", "Turn your own handwriting into a font you can type with.", "Handwriting-to-Digital-Text/", [["Prep task", "Handwriting-to-Digital-Text-Homework/"]], "Handwriting-to-Digital-Text/student-font-example-3.jpg"],
-  ["type", "Typing Your Mark-Making", "Use your mark-making as type and layout.", "Mark-Making-as-Layout/", [["Prep task", "Make-Your-Mark-Library-homework/"]], "Mark-Making-as-Layout/punctuation-research.jpg"],
-  ["type", "Hand-Crafted Subheadings", "Make subheadings by hand and bring them into your pages.", "Hand-Crafted-Subheadings/", [], "Hand-Crafted-Subheadings/optionb-step6.jpg"],
-  ["type", "Generative Fill Subheadings", "Create subheadings with Photoshop Generative Fill.", "Generative-Fill-Subheadings/", [["Prep task", "Generative-Fill-Subheadings-Homework/"]], "Generative-Fill-Subheadings/student-example-03.jpg"],
-  ["type", "Creative Text & Glitch", "Rasterise and distort text for expressive titles.", "photoshop-text-glitch-tutorial/", [], "photoshop-text-glitch-tutorial/glitch-sample.jpg"],
+  ["type", "Handwriting to Digital Text", "Turn your own handwriting into a font you can type with.", "Handwriting-to-Digital-Text/", [["Prep task", "Handwriting-to-Digital-Text-Homework/"]], "Handwriting-to-Digital-Text/student-font-example-3.jpg", "Student: Vu Nguyen"],
+  ["type", "Typing Your Mark-Making", "Use your mark-making as type and layout.", "Mark-Making-as-Layout/", [["Prep task", "Make-Your-Mark-Library-homework/"]], "Mark-Making-as-Layout/layout-example-1.jpg", "Student: Siying Lu"],
+  ["type", "Hand-Crafted Subheadings", "Make subheadings by hand and bring them into your pages.", "Hand-Crafted-Subheadings/", [], "Hand-Crafted-Subheadings/optionb-step6.jpg", ""],
+  ["type", "Generative Fill Subheadings", "Create subheadings with Photoshop Generative Fill.", "Generative-Fill-Subheadings/", [["Prep task", "Generative-Fill-Subheadings-Homework/"]], "Generative-Fill-Subheadings/student-example-03.jpg", ""],
+  ["type", "Creative Text & Glitch", "Rasterise and distort text for expressive titles.", "photoshop-text-glitch-tutorial/", [], "photoshop-text-glitch-tutorial/glitch-sample.jpg", ""],
 
   // 04 COMPOSE
-  ["compose", "Graphic Elements for Dynamic Pages", "Type on a path, keyboard marks and symbol brushes for your layouts.", "Creating-Graphic-Elements-for-Dynamic-Page-Design/", [["Prep task", "Graphic-elements-homework/"]], "Creating-Graphic-Elements-for-Dynamic-Page-Design/micky_1.jpg"],
-  ["compose", "Pattern Brushes & Graphic Elements", "Make a pattern brush from your own element and draw it along a path.", "Pattern-Brushes---Graphic-Elements/", [["Prep task", "Selecting-Your-Graphic-Element--Homework/"]], "Pattern-Brushes---Graphic-Elements/pattern-brush-example.jpg"],
-  ["compose", "Visual Storytelling Through Layout", "Use collage and composition to tell a story across a page.", "Visual-Storytelling-Through-Dynamic-Layouts/", [], "Visual-Storytelling-Through-Dynamic-Layouts/texture-sample.jpg"],
-  ["compose", "Pen Tool Curve Practice", "Practise drawing smooth curves with the Pen tool.", "photoshop-pen-tool-practice/", [], ""],
+  ["compose", "Graphic Elements for Dynamic Pages", "Type on a path, keyboard marks and symbol brushes for your layouts.", "Creating-Graphic-Elements-for-Dynamic-Page-Design/", [["Prep task", "Graphic-elements-homework/"]], "Creating-Graphic-Elements-for-Dynamic-Page-Design/micky_1.jpg", "Student: Micky Zhuo"],
+  ["compose", "Pattern Brushes & Graphic Elements", "Make a pattern brush from your own element and draw it along a path.", "Pattern-Brushes---Graphic-Elements/", [["Prep task", "Selecting-Your-Graphic-Element--Homework/"]], "Pattern-Brushes---Graphic-Elements/pattern-brush-example.jpg", ""],
+  ["compose", "Visual Storytelling Through Layout", "Use collage and composition to tell a story across a page.", "Visual-Storytelling-Through-Dynamic-Layouts/", [], "Visual-Storytelling-Through-Dynamic-Layouts/texture-sample.jpg", ""],
+  ["compose", "Pen Tool Curve Practice", "Practise drawing smooth curves with the Pen tool.", "photoshop-pen-tool-practice/", [], "local:images/pen.jpg", "Interactive practice tool"],
 
   // 05 RESEARCH
-  ["research", "Pre-Project Artist Research", "Find and collect artists before a project starts.", "Pre-Project-Artist-Research/", [], "Pre-Project-Artist-Research/student_example1.jpg"],
-  ["research", "Expanding Details & Artist Links", "Zoom into details and link artists within your research pages.", "Expanding-details-and-artists-link-within-Research-Pages/", [], "Expanding-details-and-artists-link-within-Research-Pages/research_page_example.jpg"],
-  ["research", "Research Page Development", "Build research pages with images, quotes and references.", "Research-Page-Development/", [["Prep task", "Research-Page-Development-homework/"]], "Research-Page-Development/images/example-generative-fill.jpg"],
-  ["research", "Design Development Pages", "Show how your ideas develop, page by page.", "Design-Development-Pages/", [["Prep task", "Design-Development-Pages-homework/"]], "Design-Development-Pages/images/strong-design-development.jpg"],
+  ["research", "Pre-Project Artist Research", "Find and collect artists before a project starts.", "Pre-Project-Artist-Research/", [], "Pre-Project-Artist-Research/student_example1.jpg", ""],
+  ["research", "Expanding Details & Artist Links", "Zoom into details and link artists within your research pages.", "Expanding-details-and-artists-link-within-Research-Pages/", [], "Expanding-details-and-artists-link-within-Research-Pages/research_page_example.jpg", ""],
+  ["research", "Research Page Development", "Build research pages with images, quotes and references.", "Research-Page-Development/", [["Prep task", "Research-Page-Development-homework/"]], "Research-Page-Development/images/research-page-structure.jpg", "Student: Pritika Ahuja"],
+  ["research", "Design Development Pages", "Show how your ideas develop, page by page.", "Design-Development-Pages/", [["Prep task", "Design-Development-Pages-homework/"]], "Design-Development-Pages/images/strong-design-development.jpg", ""],
 
   // 06 PRESENT
-  ["present", "Getting Your Portfolio Ready", "Edit your photos, lay out your pages and reflect.", "Getting-Your-Portfolio-Ready/", [["Prep task", "Portfolio-prep-homework-/"]], "Getting-Your-Portfolio-Ready/images/collage-example-2.jpg"],
-  ["present", "Portfolio PDF Builder", "Order your pages and export one portfolio PDF.", "Portfolio-PDF-Builder/", [], ""],
-  ["present", "Portfolio Checklist Game", "Check every part of your portfolio before you submit.", "Portfolio_Checklist_Game/", [["Prep task", "W9-Homework-Prepare-for-Portfolio-Checklist/"]], "Portfolio_Checklist_Game/examples/intro_title_example.jpg"],
-  ["present", "Progress Documentation", "Record your process and write a short reflection.", "Progress_Documentation/", [], ""]
+  ["present", "Getting Your Portfolio Ready", "Edit your photos, lay out your pages and reflect.", "Getting-Your-Portfolio-Ready/", [["Prep task", "Portfolio-prep-homework-/"]], "Getting-Your-Portfolio-Ready/images/ov-example-3.jpg", ""],
+  ["present", "Portfolio PDF Builder", "Order your pages and export one portfolio PDF.", "Portfolio-PDF-Builder/", [], "local:images/pdf.jpg", "Interactive tool"],
+  ["present", "Portfolio Checklist Game", "Check every part of your portfolio before you submit.", "Portfolio_Checklist_Game/", [["Prep task", "W9-Homework-Prepare-for-Portfolio-Checklist/"]], "Portfolio_Checklist_Game/examples/intro_title_example.jpg", ""],
+  ["present", "Progress Documentation", "Record your process and write a short reflection.", "Progress_Documentation/", [], "local:images/progress.jpg", "Interactive tool"]
 ];
 
 let stageNames = {capture: "01 Capture", make: "02 Make", type: "03 Type", compose: "04 Compose", research: "05 Research", present: "06 Present"};
@@ -312,7 +316,11 @@ let icons = {capture: "📷", make: "🖐", type: "Aa", compose: "✦", research
 
 function thumb(r) {
   if (r[5] != "") {
-    return '<a class="thumb" href="' + base + r[3] + '" target="_blank" rel="noopener"><img src="' + base + encodeURI(r[5]) + '" alt="Example: ' + r[1] + '" loading="lazy"></a>';
+    let src = base + encodeURI(r[5]);
+    if (r[5].indexOf("local:") == 0) { src = r[5].replace("local:", ""); }
+    let cap = "";
+    if (r[6] != "") { cap = '<div class="credit">' + r[6] + '</div>'; }
+    return '<a class="thumb" href="' + base + r[3] + '" target="_blank" rel="noopener"><img src="' + src + '" alt="Example: ' + r[1] + '" loading="lazy"></a>' + cap;
   }
   return '<div class="thumb none t-' + r[0] + '"><span>' + icons[r[0]] + '</span></div>';
 }
