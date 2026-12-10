@@ -113,6 +113,11 @@ h2::before{content:"";width:5px;height:.9em;background:var(--pink);flex:none}
 .links a{font-family:'Space Mono',monospace;font-size:12px;font-weight:700;text-decoration:none;padding:6px 10px;border:1.5px solid var(--ink)}
 .links a.main{background:var(--ink);color:var(--paper)}
 .links a:hover{background:var(--pink);color:#fff;border-color:var(--pink)}
+.stage-head{grid-column:1/-1;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-top:18px;padding-bottom:8px;border-bottom:3px solid var(--ink);font-size:14px;color:#444}
+.stage-head:first-child{margin-top:0}
+.stage-head span{font-family:'DM Serif Display',serif;font-size:30px;color:var(--ink)}
+.s-capture span{color:var(--teal)} .s-make span{color:var(--pink)} .s-type span{color:var(--purple)}
+.s-compose span{color:var(--blue)} .s-research span{color:var(--gold)} .s-present span{color:var(--ink)}
 .empty{display:none;padding:30px;border:2px dashed var(--concrete);text-align:center;color:var(--concrete)}
 
 /* ---------- TOOLKIT ---------- */
@@ -163,7 +168,7 @@ footer{margin:56px 0 0;padding:22px 0 40px;border-top:3px solid var(--ink);font-
       </div>
     </div>
     <p class="lede">Turn sketchbook work, prints and experiments into a strong digital portfolio. Pick a stage and follow a resource at your own pace. If you get stuck, book an appointment and come to a drop-in for one-to-one feedback.</p>
-    <p class="lede" style="margin-top:12px">All the lessons combine digital and mixed media, and encourage experimental approaches to developing your portfolio. They can be applied across a broad range of courses. They are simply a way to get you thinking outside the box.</p>
+    <p class="lede" style="margin-top:12px"><strong>What makes these different?</strong> Most Photoshop tutorials teach tools. These start with your hands — prints, transfers, photocopies, marks — then use digital tools to push them further. The aim isn't a perfect page. It's to get you experimenting and thinking outside the box about how your portfolio is made.</p>
   </div>
 </header>
 
@@ -210,7 +215,7 @@ footer{margin:56px 0 0;padding:22px 0 40px;border-top:3px solid var(--ink);font-
       <button class="stage s3" data-stage="type"><div class="num">03</div><div class="name">Type</div><div class="what">Handwriting, hand-made fonts and subheadings.</div></button>
       <button class="stage s4" data-stage="compose"><div class="num">04</div><div class="name">Compose</div><div class="what">Graphic elements, brushes and dynamic layouts.</div></button>
       <button class="stage s5" data-stage="research"><div class="num">05</div><div class="name">Research</div><div class="what">Research and design development pages.</div></button>
-      <button class="stage s6" data-stage="present"><div class="num">06</div><div class="name">Present</div><div class="what">Edit, check and export your portfolio.</div></button>
+      <button class="stage s6" data-stage="present"><div class="num">06</div><div class="name">Present</div><div class="what">Plan, edit and present your portfolio.</div></button>
     </div>
   </section>
 
@@ -310,6 +315,14 @@ let resources = [
 
 let stageNames = {capture: "01 Capture", make: "02 Make", type: "03 Type", compose: "04 Compose", research: "05 Research", present: "06 Present"};
 let currentStage = "all";
+let stageInfo = {
+  capture: "Photograph, scan, clean up and cut out.",
+  make: "Print, transfer and photocopy, then develop digitally.",
+  type: "Handwriting, hand-made fonts and subheadings.",
+  compose: "Graphic elements, brushes and dynamic layouts.",
+  research: "Research and design development pages.",
+  present: "Plan, edit and present your portfolio."
+};
 
 document.getElementById("totalCount").textContent = resources.length;
 
@@ -348,12 +361,18 @@ function showCards() {
   let word = document.getElementById("search").value.toLowerCase();
   let html = "";
   let shown = 0;
+  let lastStage = "";
   for (let i = 0; i < resources.length; i++) {
     let r = resources[i];
     let text = (r[1] + " " + r[2] + " " + stageNames[r[0]]).toLowerCase();
     if (currentStage != "all" && r[0] != currentStage) { continue; }
     if (word != "" && text.indexOf(word) == -1) { continue; }
     shown = shown + 1;
+    // heading above each new stage
+    if (r[0] != lastStage) {
+      html = html + '<div class="stage-head s-' + r[0] + '"><span>' + stageNames[r[0]] + '</span>' + stageInfo[r[0]] + '</div>';
+      lastStage = r[0];
+    }
     let extra = "";
     for (let j = 0; j < r[4].length; j++) {
       extra = extra + '<a href="' + base + r[4][j][1] + '" target="_blank" rel="noopener">' + r[4][j][0] + '</a>';
