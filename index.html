@@ -111,6 +111,8 @@ h2::before{content:"";width:5px;height:.9em;background:var(--pink);flex:none}
 .card-body{padding:18px 16px 16px;flex:1;display:flex;flex-direction:column}
 .card h4{font-family:'DM Serif Display',serif;font-weight:400;font-size:23px;line-height:1.15}
 .card p{font-size:13px;color:#444;margin:8px 0 16px;flex:1}
+.prep{font-size:12px;line-height:1.5;background:var(--gold-light);border-left:4px solid var(--gold);padding:8px 10px;margin:-6px 0 14px}
+.prep b{display:block;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#8a5400;margin-bottom:2px}
 .links{display:flex;flex-wrap:wrap;gap:8px}
 .links a{font-family:'Space Mono',monospace;font-size:12px;font-weight:700;text-decoration:none;padding:6px 10px;border:1.5px solid var(--ink)}
 .links a.main{background:var(--ink);color:var(--paper)}
@@ -230,7 +232,7 @@ footer{margin:56px 0 0;padding:22px 0 40px;border-top:3px solid var(--ink);font-
   <div class="rule"></div>
   <section id="library">
     <h2>Resource library</h2>
-    <p class="sub">Each resource has short steps and a checklist. Many have a prep task to do first.</p>
+    <p class="sub">Each resource has short steps and a checklist. Most have a <strong>prep task</strong> — do it before the lesson so you have work ready to develop.</p>
     <p class="small" style="margin:-14px 0 22px">Student examples: selected strong portfolio work from the International Preparation for Fashion course, UAL.</p>
     <div class="tools-bar" id="chips">
       <button class="chip on" data-stage="all">All</button>
@@ -294,31 +296,48 @@ let resources = [
   ["capture", "Editing, Cutting & Creative Glitch", "Balance light and colour, cut out objects, then make glitch text.", "Photoshop-Rotation-Cutting-Editing-Creative-Glitch-Progress-Documentation/", [], "Photoshop-Rotation-Cutting-Editing-Creative-Glitch-Progress-Documentation/images/student-examples/juliette.png", "Student: Juliette Petzl"],
 
   // 02 MAKE
-  ["make", "Photocopier Experiments", "Photocopy and scan textures, then manipulate them digitally.", "Digital-Manipulation-of-Photocopier-Experiments/", [["Prep task", "Photocopier-Homework/"]], "local:images/photocopier-brikshavana.jpg|local:images/photocopier-jia-xie.jpg", "In Brikshavana|Jia Xie"],
-  ["make", "Tape Transfers & Displacement", "Make tape transfers, then move and displace elements in Photoshop.", "Digital-Manipulation-Moving-Elements-Displacement/", [["Prep task", "Homework-Make-Tape-Transfers/"]], "local:images/tape-justina-choi.jpg", "Student: Justina Choi"],
-  ["make", "Monoprint & Digital Development", "Make black oil pastel monoprints and develop them digitally.", "Monoprint-Techniques-and-Digital-Development/", [["Prep task", "Black-Oil-Pastel-Monoprint/"]], "local:images/monoprint-juliette-petzl.jpg", "Student: Juliette Petzl"],
-  ["make", "Stencils & Digital Brushes", "Turn hand-cut stencils and marks into custom Photoshop brushes.", "Creating-Stencils---Digital-Brushes/", [["Prep task", "digital_stencil_brush_preparation/"]], "local:images/stencils-duru-gunal.jpg", "Student: Duru Gunal"],
-  ["make", "Print Making with Fun Foam", "Make foam stamp prints and bring them into your pages.", "Print-Making-with-Fun-Foam/", [["Prep task", "HOMEWORK-Make-Your-Foam-Stamp-Prints/"]], "Print-Making-with-Fun-Foam/example-foam-print-2.jpg", "Student: Pritika Ahuja"],
+  ["make", "Photocopier Experiments", "Photocopy and scan textures, then manipulate them digitally.", "Digital-Manipulation-of-Photocopier-Experiments/", [["Prep task ↗", "Photocopier-Homework/"]], "local:images/photocopier-brikshavana.jpg|local:images/photocopier-jia-xie.jpg", "In Brikshavana|Jia Xie"],
+  ["make", "Tape Transfers & Displacement", "Make tape transfers, then move and displace elements in Photoshop.", "Digital-Manipulation-Moving-Elements-Displacement/", [["Prep task ↗", "Homework-Make-Tape-Transfers/"]], "local:images/tape-justina-choi.jpg", "Student: Justina Choi"],
+  ["make", "Monoprint & Digital Development", "Make black oil pastel monoprints and develop them digitally.", "Monoprint-Techniques-and-Digital-Development/", [["Prep task ↗", "Black-Oil-Pastel-Monoprint/"]], "local:images/monoprint-juliette-petzl.jpg", "Student: Juliette Petzl"],
+  ["make", "Stencils & Digital Brushes", "Turn hand-cut stencils and marks into custom Photoshop brushes.", "Creating-Stencils---Digital-Brushes/", [["Prep task ↗", "digital_stencil_brush_preparation/"]], "local:images/stencils-duru-gunal.jpg", "Student: Duru Gunal"],
+  ["make", "Print Making with Fun Foam", "Make foam stamp prints and bring them into your pages.", "Print-Making-with-Fun-Foam/", [["Prep task ↗", "HOMEWORK-Make-Your-Foam-Stamp-Prints/"]], "Print-Making-with-Fun-Foam/example-foam-print-2.jpg", "Student: Pritika Ahuja"],
 
   // 03 TYPE
-  ["type", "Handwriting to Digital Text", "Turn your own handwriting into a font you can type with.", "Handwriting-to-Digital-Text/", [["Prep task", "Handwriting-to-Digital-Text-Homework/"]], "Handwriting-to-Digital-Text/student-font-example-3.jpg", "Student: Vu Nguyen"],
-  ["type", "Typing Your Mark-Making", "Use your mark-making as type and layout.", "Mark-Making-as-Layout/", [["Prep task", "Make-Your-Mark-Library-homework/"]], "Mark-Making-as-Layout/layout-example-1.jpg", "Student: Siying Lu"],
-  ["type", "Generative Fill Subheadings", "Create subheadings with Photoshop Generative Fill.", "Generative-Fill-Subheadings/", [["Prep task", "Generative-Fill-Subheadings-Homework/"]], "Generative-Fill-Subheadings/student-example-03.jpg", "Student: Justina Choi"],
+  ["type", "Handwriting to Digital Text", "Turn your own handwriting into a font you can type with.", "Handwriting-to-Digital-Text/", [["Prep task ↗", "Handwriting-to-Digital-Text-Homework/"]], "Handwriting-to-Digital-Text/student-font-example-3.jpg", "Student: Vu Nguyen"],
+  ["type", "Typing Your Mark-Making", "Use your mark-making as type and layout.", "Mark-Making-as-Layout/", [["Prep task ↗", "Make-Your-Mark-Library-homework/"]], "Mark-Making-as-Layout/layout-example-1.jpg", "Student: Siying Lu"],
+  ["type", "Generative Fill Subheadings", "Create subheadings with Photoshop Generative Fill.", "Generative-Fill-Subheadings/", [["Prep task ↗", "Generative-Fill-Subheadings-Homework/"]], "Generative-Fill-Subheadings/student-example-03.jpg", "Student: Justina Choi"],
 
   // 04 COMPOSE
-  ["compose", "Graphic Elements for Dynamic Pages", "Type on a path, keyboard marks and symbol brushes for your layouts.", "Creating-Graphic-Elements-for-Dynamic-Page-Design/", [["Prep task", "Graphic-elements-homework/"]], "Creating-Graphic-Elements-for-Dynamic-Page-Design/micky_1.jpg", "Student: Micky Zhuo"],
-  ["compose", "Pattern Brushes & Graphic Elements", "Make a pattern brush from your own element and draw it along a path.", "Pattern-Brushes---Graphic-Elements/", [["Prep task", "Selecting-Your-Graphic-Element--Homework/"]], "local:images/pattern-juliette-petzl.jpg", "Student: Juliette Petzl"],
+  ["compose", "Graphic Elements for Dynamic Pages", "Type on a path, keyboard marks and symbol brushes for your layouts.", "Creating-Graphic-Elements-for-Dynamic-Page-Design/", [["Prep task ↗", "Graphic-elements-homework/"]], "Creating-Graphic-Elements-for-Dynamic-Page-Design/micky_1.jpg", "Student: Micky Zhuo"],
+  ["compose", "Pattern Brushes & Graphic Elements", "Make a pattern brush from your own element and draw it along a path.", "Pattern-Brushes---Graphic-Elements/", [["Prep task ↗", "Selecting-Your-Graphic-Element--Homework/"]], "local:images/pattern-juliette-petzl.jpg", "Student: Juliette Petzl"],
 
   // 05 RESEARCH
   ["research", "Pre-Project Artist Research", "Find and collect artists before a project starts.", "Pre-Project-Artist-Research/", [], "Pre-Project-Artist-Research/student_example3.jpg", "Student: Loulanky Xia"],
   ["research", "Expanding Details & Artist Links", "Zoom into details and link artists within your research pages.", "Expanding-details-and-artists-link-within-Research-Pages/", [], "Expanding-details-and-artists-link-within-Research-Pages/research_page_example.jpg","Student: Justina Choi"],
-  ["research", "Research Page Development", "Build research pages with images, quotes and references.", "Research-Page-Development/", [["Prep task", "Research-Page-Development-homework/"]], "Research-Page-Development/images/research-page-structure.jpg", "Student: Pritika Ahuja"],
-  ["research", "Design Development Pages", "Show how your ideas develop, page by page.", "Design-Development-Pages/", [["Prep task", "Design-Development-Pages-homework/"]], "Design-Development-Pages/images/strong-design-development.jpg", "Student: Loulanky Xia"],
+  ["research", "Research Page Development", "Build research pages with images, quotes and references.", "Research-Page-Development/", [["Prep task ↗", "Research-Page-Development-homework/"]], "Research-Page-Development/images/research-page-structure.jpg", "Student: Pritika Ahuja"],
+  ["research", "Design Development Pages", "Show how your ideas develop, page by page.", "Design-Development-Pages/", [["Prep task ↗", "Design-Development-Pages-homework/"]], "Design-Development-Pages/images/strong-design-development.jpg", "Student: Loulanky Xia"],
 
   // 06 PRESENT
-  ["present", "Getting Your Portfolio Ready", "Edit your photos, lay out your pages and reflect.", "Getting-Your-Portfolio-Ready/", [["Prep task", "Portfolio-prep-homework-/"]], "Getting-Your-Portfolio-Ready/images/ov-example-3.jpg", "Student: Eylül"],
+  ["present", "Getting Your Portfolio Ready", "Edit your photos, lay out your pages and reflect.", "Getting-Your-Portfolio-Ready/", [["Prep task ↗", "Portfolio-prep-homework-/"]], "Getting-Your-Portfolio-Ready/images/ov-example-3.jpg", "Student: Eylül"],
   ["present", "Visual Storytelling Through Layout", "Plan a page as a story: order, scale, connection and space.", "Visual-Storytelling-Through-Dynamic-Layouts/", [], "Visual-Storytelling-Through-Dynamic-Layouts/images/layout-example.jpg", "Heidi Stokes"]
 ];
+
+// what to make or bring before each lesson (from the prep task pages)
+let prepText = {
+  "Digital-Manipulation-of-Photocopier-Experiments/": "Make 2–3 photocopier or scanner experiments with images or objects from your project.",
+  "Digital-Manipulation-Moving-Elements-Displacement/": "Make 3–4 tape transfers (clear tape + laser-printed images) and scan them.",
+  "Monoprint-Techniques-and-Digital-Development/": "Make 2–3 black oil pastel monoprints using textured objects.",
+  "Creating-Stencils---Digital-Brushes/": "Scan an oil pastel sheet, 2–3 sketchbook pages and 2–3 images at 300 dpi.",
+  "Print-Making-with-Fun-Foam/": "Make foam stamps and print them: fun foam, ballpoint pen, ink, paper.",
+  "Handwriting-to-Digital-Text/": "Write your letters on the Calligraphr template with a black fineliner, then scan it.",
+  "Mark-Making-as-Layout/": "Make a set of hand-made marks that match your research theme.",
+  "Generative-Fill-Subheadings/": "Scan your design sheets and plan specific subheading titles.",
+  "Creating-Graphic-Elements-for-Dynamic-Page-Design/": "Scan or photograph 2–4 sketchbook pages.",
+  "Pattern-Brushes---Graphic-Elements/": "Choose one small detail from your pages and scan it.",
+  "Research-Page-Development/": "Pick one research page that needs more depth, and one digital skill to try.",
+  "Design-Development-Pages/": "Find a design page missing research links, and 2–4 research images that inspired it.",
+  "Getting-Your-Portfolio-Ready/": "Scan or photograph all your portfolio pages — process and final outcomes."
+};
 
 let stageNames = {capture: "01 Capture", make: "02 Make", type: "03 Type", compose: "04 Compose", research: "05 Research", present: "06 Present"};
 let currentStage = "all";
@@ -391,6 +410,7 @@ function showCards() {
         '<div class="card-body">' +
           '<h4>' + r[1] + '</h4>' +
           '<p>' + r[2] + '</p>' +
+          (prepText[r[3]] ? '<div class="prep"><b>Before you start</b>' + prepText[r[3]] + '</div>' : '') +
           '<div class="links"><a class="main" href="' + base + r[3] + '" target="_blank" rel="noopener">Open →</a>' + extra + '</div>' +
         '</div>' +
       '</article>';
