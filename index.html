@@ -81,9 +81,19 @@ h2::before{content:"";width:5px;height:.9em;background:var(--pink);flex:none}
 .card{background:#fff;border:2px solid var(--ink);display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
 .card:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ink)}
 .thumb{display:block;aspect-ratio:4/3;overflow:hidden;border-bottom:2px solid var(--ink);background:var(--paper)}
-.credit{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.04em;padding:5px 14px;border-bottom:2px solid var(--ink);background:#fff;color:#555}
+.thumb.split{display:flex}
+.thumb.split img{width:50%}
+.thumb.split img+img{border-left:2px solid var(--ink)}
+.credit span{flex:1}
+.credit span+span{padding-left:10px}
+.credit{display:flex;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.04em;padding:5px 14px;border-bottom:2px solid var(--ink);background:#fff;color:#555}
 .thumb img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .4s}
-.card:hover .credit{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.04em;padding:5px 14px;border-bottom:2px solid var(--ink);background:#fff;color:#555}
+.card:hover .thumb.split{display:flex}
+.thumb.split img{width:50%}
+.thumb.split img+img{border-left:2px solid var(--ink)}
+.credit span{flex:1}
+.credit span+span{padding-left:10px}
+.credit{display:flex;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.04em;padding:5px 14px;border-bottom:2px solid var(--ink);background:#fff;color:#555}
 .thumb img{transform:scale(1.05)}
 .thumb.none{display:flex;align-items:center;justify-content:center;font-family:'DM Serif Display',serif;font-size:64px}
 .t-capture{background:var(--teal-light);color:var(--teal)} .t-make{background:var(--pink-light);color:var(--pink)}
@@ -274,7 +284,7 @@ let resources = [
   ["capture", "Content-Aware Fill & Artist Reflection", "Remove and rebuild parts of an image, then reflect on an artist.", "Photoshop-Exercise-Content-Aware-Fill-Artist-Reflection/", [], "Photoshop-Exercise-Content-Aware-Fill-Artist-Reflection/images/step6-save-page.jpg", "Heidi Stokes, using line and shape experiments by Karen Heard"],
 
   // 02 MAKE
-  ["make", "Photocopier Experiments", "Photocopy and scan textures, then manipulate them digitally.", "Digital-Manipulation-of-Photocopier-Experiments/", [["Prep task", "Photocopier-Homework/"]], "Digital-Manipulation-of-Photocopier-Experiments/images/photocopier-example.jpg", ""],
+  ["make", "Photocopier Experiments", "Photocopy and scan textures, then manipulate them digitally.", "Digital-Manipulation-of-Photocopier-Experiments/", [["Prep task", "Photocopier-Homework/"]], "local:images/photocopier-brikshavana.jpg|local:images/photocopier-jia-xie.jpg", "In Brikshavana|Jia Xie"],
   ["make", "Tape Transfers & Displacement", "Make tape transfers, then move and displace elements in Photoshop.", "Digital-Manipulation-Moving-Elements-Displacement/", [["Prep task", "Homework-Make-Tape-Transfers/"]], "local:images/tape.jpg", "Lesson preview"],
   ["make", "Monoprint & Digital Development", "Make black oil pastel monoprints and develop them digitally.", "Monoprint-Techniques-and-Digital-Development/", [["Prep task", "Black-Oil-Pastel-Monoprint/"]], "Monoprint-Techniques-and-Digital-Development/monoprint-example-student.jpg", "Student: Jayjay (Jidapa)"],
   ["make", "Stencils & Digital Brushes", "Turn hand-cut stencils and marks into custom Photoshop brushes.", "Creating-Stencils---Digital-Brushes/", [["Prep task", "digital_stencil_brush_preparation/"]], "Creating-Stencils---Digital-Brushes/example2.jpg", ""],
@@ -311,15 +321,33 @@ document.getElementById("totalCount").textContent = resources.length;
 
 let icons = {capture: "📷", make: "🖐", type: "Aa", compose: "✦", research: "🔍", present: "📁"};
 
+function imgSrc(path) {
+  if (path.indexOf("local:") == 0) { return path.replace("local:", ""); }
+  return base + encodeURI(path);
+}
+
 function thumb(r) {
-  if (r[5] != "") {
-    let src = base + encodeURI(r[5]);
-    if (r[5].indexOf("local:") == 0) { src = r[5].replace("local:", ""); }
-    let cap = "";
-    if (r[6] != "") { cap = '<div class="credit">' + r[6] + '</div>'; }
-    return '<a class="thumb" href="' + base + r[3] + '" target="_blank" rel="noopener"><img src="' + src + '" alt="Example: ' + r[1] + '" loading="lazy"></a>' + cap;
+  if (r[5] == "") {
+    return '<div class="thumb none t-' + r[0] + '"><span>' + icons[r[0]] + '</span></div>';
   }
-  return '<div class="thumb none t-' + r[0] + '"><span>' + icons[r[0]] + '</span></div>';
+  // one image, or two images split with |
+  let pics = r[5].split("|");
+  let caps = r[6].split("|");
+  let imgs = "";
+  for (let i = 0; i < pics.length; i++) {
+    imgs = imgs + '<img src="' + imgSrc(pics[i]) + '" alt="Example: ' + r[1] + '" loading="lazy">';
+  }
+  let cap = "";
+  if (r[6] != "") {
+    cap = '<div class="credit">';
+    for (let i = 0; i < caps.length; i++) {
+      cap = cap + '<span>' + caps[i] + '</span>';
+    }
+    cap = cap + '</div>';
+  }
+  let split = "";
+  if (pics.length > 1) { split = " split"; }
+  return '<a class="thumb' + split + '" href="' + base + r[3] + '" target="_blank" rel="noopener">' + imgs + '</a>' + cap;
 }
 
 function showCards() {
