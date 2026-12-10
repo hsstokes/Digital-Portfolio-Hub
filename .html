@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Portfolio Hub · Heidi Stokes</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap');
+
+:root{
+  --ink:#1a1a1a; --paper:#f2ede8; --grid:#ddd8d2; --warm-mid:#d4cfc8; --concrete:#8a8a8a;
+  --teal:#0a7a7a; --teal-light:#e0f0f0;
+  --pink:#ea37a3; --pink-light:#fce4f2;
+  --purple:#6c35c9; --purple-light:#ece4fa;
+  --blue:#2563a8; --blue-light:#e2ecf7;
+  --gold:#c87900; --gold-light:#fbf0dc;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'IBM Plex Mono',monospace; color:var(--ink); background:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:40px 40px; line-height:1.6; font-size:15px;
+}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* ---------- HEADER ---------- */
+header{border-bottom:3px solid var(--ink);padding:48px 0 32px}
+.eyebrow{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--concrete)}
+.eyebrow b{color:var(--pink)}
+.head-grid{display:grid;grid-template-columns:1fr auto;gap:32px;align-items:end;margin-top:14px}
+h1{font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(44px,8vw,96px);line-height:.95;letter-spacing:-.01em}
+h1 em{color:var(--teal);font-style:italic}
+.head-meta{font-family:'Space Mono',monospace;font-size:12px;text-align:right;line-height:1.9;text-transform:uppercase;letter-spacing:.08em}
+.head-meta strong{display:block;font-family:'DM Serif Display',serif;font-size:44px;line-height:1;letter-spacing:0;color:var(--pink);font-weight:400}
+.lede{max-width:640px;margin-top:24px;font-size:16px}
+
+/* ---------- RULE ---------- */
+.rule{height:10px;margin:48px 0;background:linear-gradient(90deg,var(--pink),var(--teal));transform:skewX(-15deg)}
+
+h2{font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(30px,4.5vw,44px);line-height:1.05;display:flex;align-items:center;gap:14px}
+h2::before{content:"";width:5px;height:.9em;background:var(--pink);flex:none}
+.sub{margin:10px 0 26px;max-width:640px;color:#444}
+
+/* ---------- DROP-IN ---------- */
+.dropin{display:grid;grid-template-columns:1.3fr 1fr;border:2px solid var(--ink);background:#fff;box-shadow:8px 8px 0 var(--ink)}
+.dropin-main{padding:32px}
+.dropin-side{background:var(--ink);color:var(--paper);padding:32px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.tag{display:inline-block;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:3px 9px;border:1.5px solid currentColor}
+.dropin h3{font-family:'DM Serif Display',serif;font-weight:400;font-size:34px;line-height:1.05;margin:14px 0 12px}
+.dropin ul{list-style:none;margin-top:14px}
+.dropin li{padding:7px 0;border-top:1px dashed var(--warm-mid)}
+.dropin li::before{content:"→ ";color:var(--pink);font-weight:600}
+.btn{display:inline-block;font-family:'Space Mono',monospace;font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;padding:14px 22px;border:2px solid var(--ink);background:var(--pink);color:#fff;box-shadow:4px 4px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.dropin-side .btn{border-color:var(--paper);box-shadow:4px 4px 0 var(--teal)}
+.small{font-size:12px;color:var(--concrete)}
+.dropin-side .small{color:#bbb}
+
+/* ---------- ROUTE ---------- */
+.route{display:grid;grid-template-columns:repeat(6,1fr);border:2px solid var(--ink);background:#fff}
+.stage{display:flex;flex-direction:column;justify-content:flex-start;padding:20px 16px;border-right:2px solid var(--ink);cursor:pointer;background:none;border-top:none;border-bottom:none;border-left:none;text-align:left;font:inherit;color:inherit;transition:background .15s}
+.stage:last-child{border-right:none}
+.stage:hover{background:var(--paper)}
+.stage .num{font-family:'DM Serif Display',serif;font-size:40px;line-height:1}
+.stage .name{font-family:'Space Mono',monospace;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.08em;margin-top:6px}
+.stage .what{font-size:12px;color:#555;margin-top:6px;line-height:1.45}
+.s1 .num{color:var(--teal)} .s2 .num{color:var(--pink)} .s3 .num{color:var(--purple)}
+.s4 .num{color:var(--blue)} .s5 .num{color:var(--gold)} .s6 .num{color:var(--ink)}
+
+/* ---------- FILTERS ---------- */
+.tools-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:24px}
+.chip{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:8px 14px;border:2px solid var(--ink);background:#fff;cursor:pointer}
+.chip.on{background:var(--ink);color:var(--paper)}
+.search{flex:1;min-width:200px;font-family:'IBM Plex Mono',monospace;font-size:14px;padding:9px 14px;border:2px solid var(--ink);background:#fff}
+.count{font-family:'Space Mono',monospace;font-size:12px;color:var(--concrete);margin-bottom:14px}
+
+/* ---------- CARDS ---------- */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.card{background:#fff;border:2px solid var(--ink);display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ink)}
+.thumb{display:block;aspect-ratio:4/3;overflow:hidden;border-bottom:2px solid var(--ink);background:var(--paper)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.card:hover .thumb img{transform:scale(1.05)}
+.thumb.none{display:flex;align-items:center;justify-content:center;font-family:'DM Serif Display',serif;font-size:64px}
+.t-capture{background:var(--teal-light);color:var(--teal)} .t-make{background:var(--pink-light);color:var(--pink)}
+.t-type{background:var(--purple-light);color:var(--purple)} .t-compose{background:var(--blue-light);color:var(--blue)}
+.t-research{background:var(--gold-light);color:var(--gold)} .t-present{background:var(--warm-mid);color:var(--ink)}
+.card-top{padding:6px 14px;display:flex;justify-content:space-between;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;border-bottom:2px solid var(--ink)}
+.c-capture .card-top{background:var(--teal-light);color:var(--teal)}
+.c-make .card-top{background:var(--pink-light);color:#b01c79}
+.c-type .card-top{background:var(--purple-light);color:var(--purple)}
+.c-compose .card-top{background:var(--blue-light);color:var(--blue)}
+.c-research .card-top{background:var(--gold-light);color:#8a5400}
+.c-present .card-top{background:var(--warm-mid);color:var(--ink)}
+.card-body{padding:18px 16px 16px;flex:1;display:flex;flex-direction:column}
+.card h4{font-family:'DM Serif Display',serif;font-weight:400;font-size:23px;line-height:1.15}
+.card p{font-size:13px;color:#444;margin:8px 0 16px;flex:1}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.links a{font-family:'Space Mono',monospace;font-size:12px;font-weight:700;text-decoration:none;padding:6px 10px;border:1.5px solid var(--ink)}
+.links a.main{background:var(--ink);color:var(--paper)}
+.links a:hover{background:var(--pink);color:#fff;border-color:var(--pink)}
+.empty{display:none;padding:30px;border:2px dashed var(--concrete);text-align:center;color:var(--concrete)}
+
+/* ---------- TOOLKIT ---------- */
+.toolkit{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:2px solid var(--ink)}
+.tool{padding:24px 20px;text-decoration:none;border-right:2px solid var(--ink);background:#fff;transition:background .15s}
+.tool:last-child{border-right:none}
+.tool:hover{background:var(--ink);color:var(--paper)}
+.tool .ico{font-size:28px}
+.tool h4{font-family:'DM Serif Display',serif;font-weight:400;font-size:22px;margin:10px 0 6px;line-height:1.1}
+.tool p{font-size:12px;line-height:1.5}
+
+/* ---------- ABOUT ---------- */
+.about{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:start;border-top:3px solid var(--ink);padding-top:28px}
+.mono-badge{width:110px;height:110px;border:2px solid var(--ink);background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'DM Serif Display',serif;font-size:46px;font-style:italic}
+.about p{max-width:680px;margin-bottom:10px}
+
+footer{margin:56px 0 0;padding:22px 0 40px;border-top:3px solid var(--ink);font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--concrete);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+@media (max-width:860px){
+  .head-grid{grid-template-columns:1fr}
+  .head-meta{text-align:left}
+  .dropin{grid-template-columns:1fr}
+  .route{grid-template-columns:repeat(2,1fr)}
+  .stage{border-bottom:2px solid var(--ink)}
+  .stage:nth-child(2n){border-right:none}
+  .toolkit{grid-template-columns:1fr 1fr}
+  .tool:nth-child(2n){border-right:none}
+  .tool:nth-child(-n+2){border-bottom:2px solid var(--ink)}
+  .about{grid-template-columns:1fr}
+}
+@media (max-width:480px){
+  .toolkit{grid-template-columns:1fr}
+  .tool{border-right:none;border-bottom:2px solid var(--ink)}
+  .tool:last-child{border-bottom:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow"><b>●</b> Digital skills for fashion portfolios · Self-paced + drop-ins</div>
+    <div class="head-grid">
+      <h1>Digital<br>Portfolio <em>Hub</em></h1>
+      <div class="head-meta">
+        <strong id="totalCount">0</strong>
+        step-by-step resources<br>6 stages · 1 portfolio
+      </div>
+    </div>
+    <p class="lede">Turn sketchbook work, prints and experiments into a strong digital portfolio. Pick a stage and follow a resource at your own pace. If you get stuck, book an appointment and come to a drop-in for one-to-one feedback.</p>
+    <p class="lede" style="margin-top:12px">All the lessons combine digital and mixed media, and encourage experimental approaches to developing your portfolio. They can be applied across a broad range of courses. They are simply a way to get you thinking outside the box.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- DROP-IN -->
+  <div class="rule"></div>
+  <section id="dropin">
+    <div class="dropin">
+      <div class="dropin-main">
+        <span class="tag" style="color:var(--pink)">Drop-in sessions</span>
+        <h3>Stuck? Bring it to a drop-in.</h3>
+        <p>Book a <strong>30-minute</strong> one-to-one session with Heidi. Come prepared, with clear questions you want to ask.</p>
+        <ul>
+          <li>Photoshop problems and file set-up</li>
+          <li>Scanning and editing sketchbook pages</li>
+          <li>Page layout, type and graphic elements</li>
+          <li>Putting your portfolio PDF together</li>
+          <li>Feedback before a deadline</li>
+        </ul>
+      </div>
+      <div class="dropin-side">
+        <div>
+          <div class="eyebrow" style="color:#bbb">Online · Microsoft Teams</div>
+          <p style="margin-top:12px">Pick a time that suits you. The Teams link comes in your booking email.</p>
+          <p style="margin-top:10px">Have your files open, or bring a list of questions.</p>
+        </div>
+        <div>
+          <a class="btn" id="bookBtn" href="#" target="_blank" rel="noopener">Book a drop-in →</a>
+          <p class="small" style="margin-top:12px">Log in with your UAL account.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROUTE -->
+  <div class="rule"></div>
+  <section id="route">
+    <h2>Six stages to a portfolio</h2>
+    <p class="sub">Start anywhere. Click a stage to see its resources.</p>
+    <div class="route">
+      <button class="stage s1" data-stage="capture"><div class="num">01</div><div class="name">Capture</div><div class="what">Photograph, scan, clean up and cut out.</div></button>
+      <button class="stage s2" data-stage="make"><div class="num">02</div><div class="name">Make</div><div class="what">Print, transfer and photocopy, then develop digitally.</div></button>
+      <button class="stage s3" data-stage="type"><div class="num">03</div><div class="name">Type</div><div class="what">Handwriting, hand-made fonts and subheadings.</div></button>
+      <button class="stage s4" data-stage="compose"><div class="num">04</div><div class="name">Compose</div><div class="what">Graphic elements, brushes and dynamic layouts.</div></button>
+      <button class="stage s5" data-stage="research"><div class="num">05</div><div class="name">Research</div><div class="what">Research and design development pages.</div></button>
+      <button class="stage s6" data-stage="present"><div class="num">06</div><div class="name">Present</div><div class="what">Edit, check and export your portfolio.</div></button>
+    </div>
+  </section>
+
+  <!-- LIBRARY -->
+  <div class="rule"></div>
+  <section id="library">
+    <h2>Resource library</h2>
+    <p class="sub">Each resource has short steps and a checklist. Many have a prep task to do first.</p>
+    <div class="tools-bar" id="chips">
+      <button class="chip on" data-stage="all">All</button>
+      <button class="chip" data-stage="capture">01 Capture</button>
+      <button class="chip" data-stage="make">02 Make</button>
+      <button class="chip" data-stage="type">03 Type</button>
+      <button class="chip" data-stage="compose">04 Compose</button>
+      <button class="chip" data-stage="research">05 Research</button>
+      <button class="chip" data-stage="present">06 Present</button>
+      <input class="search" id="search" type="search" placeholder="Search, e.g. monoprint, brush, PDF…">
+    </div>
+    <div class="count" id="count"></div>
+    <div class="cards" id="cards"></div>
+    <div class="empty" id="empty">No resources match. Try another word.</div>
+  </section>
+
+  <!-- TOOLKIT -->
+  <div class="rule"></div>
+  <section id="toolkit">
+    <h2>Portfolio toolkit</h2>
+    <p class="sub">Interactive tools you can use with any project.</p>
+    <div class="toolkit">
+      <a class="tool" href="https://hsstokes.github.io/Portfolio-PDF-Builder/" target="_blank" rel="noopener"><div class="ico">📄</div><h4>Portfolio PDF Builder</h4><p>Put your pages in order and export one PDF.</p></a>
+      <a class="tool" href="https://hsstokes.github.io/Progress_Documentation/" target="_blank" rel="noopener"><div class="ico">📝</div><h4>Progress Documentation</h4><p>Add images, write a reflection, download a PDF.</p></a>
+      <a class="tool" href="https://hsstokes.github.io/Portfolio_Checklist_Game/" target="_blank" rel="noopener"><div class="ico">✅</div><h4>Portfolio Checklist Game</h4><p>Check your portfolio is complete before you submit.</p></a>
+      <a class="tool" href="https://hsstokes.github.io/Harvard-Referencing-Guide/" target="_blank" rel="noopener"><div class="ico">📚</div><h4>Harvard Referencing</h4><p>Reference images, artists and quotes correctly.</p></a>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <div class="rule"></div>
+  <section class="about">
+    <div class="mono-badge">HS</div>
+    <div>
+      <h2 style="margin-bottom:14px">About</h2>
+      <p>These resources were written by <strong>Heidi Stokes</strong>, an artist and digital skills lecturer at UAL with an MA Fine Art from Central Saint Martins. Her practice works across sound, image, language and AI.</p>
+      <p>The resources were built for and tested with fashion students. Each one breaks a digital technique into short, clear steps, starting from hands-on making.</p>
+      <p class="small"><a href="https://heidistokes.org.uk" target="_blank" rel="noopener">heidistokes.org.uk</a></p>
+    </div>
+  </section>
+
+  <footer>
+    <span>Digital Portfolio Hub · Heidi Stokes</span>
+    <span>Resources open in a new tab</span>
+  </footer>
+</main>
+
+<script>
+// PASTE YOUR BOOKING PAGE LINK HERE (e.g. Microsoft Bookings)
+let bookingLink = "https://arts.seats.cloud/angular/#/lectures/details/6284394";
+document.getElementById("bookBtn").href = bookingLink;
+
+let base = "https://hsstokes.github.io/";
+
+// stage, title, what it is, main link, extra links
+let resources = [
+  // 01 CAPTURE
+  ["capture", "Photoshop & Research", "Get set up in Photoshop and start building research pages.", "Term-1-Introduction-to-Photoshop-Research/", [], "Term-1-Introduction-to-Photoshop-Research/images/ov-example-2.jpg"],
+  ["capture", "Editing Sketchbook Photos & Scans", "Straighten, crop and clean up photos and scans of your sketchbook.", "Editing-Sketchbook-Photos-Scans-in-Photoshop/", [], "Editing-Sketchbook-Photos-Scans-in-Photoshop/images/sketch-before-after.jpg"],
+  ["capture", "Cutting & Editing Objects", "Cut objects out of photos and edit them in Photoshop.", "hsstokes-Photoshop-Toolkit-Cutting-Editing-Objects/", [], "hsstokes-Photoshop-Toolkit-Cutting-Editing-Objects/demos/object-selection-demo.gif"],
+  ["capture", "Cutting, Editing & Creative Glitch", "Cut out, edit and glitch images, then document your progress.", "Photoshop-Rotation-Cutting-Editing-Creative-Glitch-Progress-Documentation/", [], "Photoshop-Rotation-Cutting-Editing-Creative-Glitch-Progress-Documentation/images/student-examples/juliette.png"],
+  ["capture", "Content-Aware Fill & Artist Reflection", "Remove and rebuild parts of an image, then reflect on an artist.", "Photoshop-Exercise-Content-Aware-Fill-Artist-Reflection/", [], "Photoshop-Exercise-Content-Aware-Fill-Artist-Reflection/images/step6-save-page.jpg"],
+
+  // 02 MAKE
+  ["make", "Photocopier Experiments", "Photocopy and scan textures, then manipulate them digitally.", "Digital-Manipulation-of-Photocopier-Experiments/", [["Prep task", "Photocopier-Homework/"]], "Digital-Manipulation-of-Photocopier-Experiments/images/photocopier-example.jpg"],
+  ["make", "Tape Transfers & Displacement", "Make tape transfers, then move and displace elements in Photoshop.", "Digital-Manipulation-Moving-Elements-Displacement/", [["Prep task", "Homework-Make-Tape-Transfers/"]], ""],
+  ["make", "Monoprint & Digital Development", "Make black oil pastel monoprints and develop them digitally.", "Monoprint-Techniques-and-Digital-Development/", [["Prep task", "Black-Oil-Pastel-Monoprint/"]], "Monoprint-Techniques-and-Digital-Development/monoprint-example-student.jpg"],
+  ["make", "Stencils & Digital Brushes", "Turn hand-cut stencils and marks into custom Photoshop brushes.", "Creating-Stencils---Digital-Brushes/", [["Prep task", "digital_stencil_brush_preparation/"]], "Creating-Stencils---Digital-Brushes/example2.jpg"],
+  ["make", "Print Making with Fun Foam", "Make foam stamp prints and bring them into your pages.", "Print-Making-with-Fun-Foam/", [["Prep task", "HOMEWORK-Make-Your-Foam-Stamp-Prints/"]], "Print-Making-with-Fun-Foam/example-foam-print-2.jpg"],
+  ["make", "Making Links with Scanned Images", "Combine scanned images in Photoshop to build visual links.", "The-Art-of-Making-Links-with-Scanned-Images-Using-Photoshop/", [], ""],
+
+  // 03 TYPE
+  ["type", "Handwriting to Digital Text", "Turn your own handwriting into a font you can type with.", "Handwriting-to-Digital-Text/", [["Prep task", "Handwriting-to-Digital-Text-Homework/"]], "Handwriting-to-Digital-Text/student-font-example-3.jpg"],
+  ["type", "Typing Your Mark-Making", "Use your mark-making as type and layout.", "Mark-Making-as-Layout/", [["Prep task", "Make-Your-Mark-Library-homework/"]], "Mark-Making-as-Layout/punctuation-research.jpg"],
+  ["type", "Hand-Crafted Subheadings", "Make subheadings by hand and bring them into your pages.", "Hand-Crafted-Subheadings/", [], "Hand-Crafted-Subheadings/optionb-step6.jpg"],
+  ["type", "Generative Fill Subheadings", "Create subheadings with Photoshop Generative Fill.", "Generative-Fill-Subheadings/", [["Prep task", "Generative-Fill-Subheadings-Homework/"]], "Generative-Fill-Subheadings/student-example-03.jpg"],
+  ["type", "Creative Text & Glitch", "Rasterise and distort text for expressive titles.", "photoshop-text-glitch-tutorial/", [], "photoshop-text-glitch-tutorial/glitch-sample.jpg"],
+
+  // 04 COMPOSE
+  ["compose", "Graphic Elements for Dynamic Pages", "Type on a path, keyboard marks and symbol brushes for your layouts.", "Creating-Graphic-Elements-for-Dynamic-Page-Design/", [["Prep task", "Graphic-elements-homework/"]], "Creating-Graphic-Elements-for-Dynamic-Page-Design/micky_1.jpg"],
+  ["compose", "Pattern Brushes & Graphic Elements", "Make a pattern brush from your own element and draw it along a path.", "Pattern-Brushes---Graphic-Elements/", [["Prep task", "Selecting-Your-Graphic-Element--Homework/"]], "Pattern-Brushes---Graphic-Elements/pattern-brush-example.jpg"],
+  ["compose", "Visual Storytelling Through Layout", "Use collage and composition to tell a story across a page.", "Visual-Storytelling-Through-Dynamic-Layouts/", [], "Visual-Storytelling-Through-Dynamic-Layouts/texture-sample.jpg"],
+  ["compose", "Pen Tool Curve Practice", "Practise drawing smooth curves with the Pen tool.", "photoshop-pen-tool-practice/", [], ""],
+
+  // 05 RESEARCH
+  ["research", "Pre-Project Artist Research", "Find and collect artists before a project starts.", "Pre-Project-Artist-Research/", [], "Pre-Project-Artist-Research/student_example1.jpg"],
+  ["research", "Expanding Details & Artist Links", "Zoom into details and link artists within your research pages.", "Expanding-details-and-artists-link-within-Research-Pages/", [], "Expanding-details-and-artists-link-within-Research-Pages/research_page_example.jpg"],
+  ["research", "Research Page Development", "Build research pages with images, quotes and references.", "Research-Page-Development/", [["Prep task", "Research-Page-Development-homework/"]], "Research-Page-Development/images/example-generative-fill.jpg"],
+  ["research", "Design Development Pages", "Show how your ideas develop, page by page.", "Design-Development-Pages/", [["Prep task", "Design-Development-Pages-homework/"]], "Design-Development-Pages/images/strong-design-development.jpg"],
+
+  // 06 PRESENT
+  ["present", "Getting Your Portfolio Ready", "Edit your photos, lay out your pages and reflect.", "Getting-Your-Portfolio-Ready/", [["Prep task", "Portfolio-prep-homework-/"]], "Getting-Your-Portfolio-Ready/images/collage-example-2.jpg"],
+  ["present", "Portfolio PDF Builder", "Order your pages and export one portfolio PDF.", "Portfolio-PDF-Builder/", [], ""],
+  ["present", "Portfolio Checklist Game", "Check every part of your portfolio before you submit.", "Portfolio_Checklist_Game/", [["Prep task", "W9-Homework-Prepare-for-Portfolio-Checklist/"]], "Portfolio_Checklist_Game/examples/intro_title_example.jpg"],
+  ["present", "Progress Documentation", "Record your process and write a short reflection.", "Progress_Documentation/", [], ""]
+];
+
+let stageNames = {capture: "01 Capture", make: "02 Make", type: "03 Type", compose: "04 Compose", research: "05 Research", present: "06 Present"};
+let currentStage = "all";
+
+document.getElementById("totalCount").textContent = resources.length;
+
+let icons = {capture: "📷", make: "🖐", type: "Aa", compose: "✦", research: "🔍", present: "📁"};
+
+function thumb(r) {
+  if (r[5] != "") {
+    return '<a class="thumb" href="' + base + r[3] + '" target="_blank" rel="noopener"><img src="' + base + encodeURI(r[5]) + '" alt="Example: ' + r[1] + '" loading="lazy"></a>';
+  }
+  return '<div class="thumb none t-' + r[0] + '"><span>' + icons[r[0]] + '</span></div>';
+}
+
+function showCards() {
+  let word = document.getElementById("search").value.toLowerCase();
+  let html = "";
+  let shown = 0;
+  for (let i = 0; i < resources.length; i++) {
+    let r = resources[i];
+    let text = (r[1] + " " + r[2] + " " + stageNames[r[0]]).toLowerCase();
+    if (currentStage != "all" && r[0] != currentStage) { continue; }
+    if (word != "" && text.indexOf(word) == -1) { continue; }
+    shown = shown + 1;
+    let extra = "";
+    for (let j = 0; j < r[4].length; j++) {
+      extra = extra + '<a href="' + base + r[4][j][1] + '" target="_blank" rel="noopener">' + r[4][j][0] + '</a>';
+    }
+    html = html +
+      '<article class="card c-' + r[0] + '">' +
+        thumb(r) +
+        '<div class="card-top"><span>' + stageNames[r[0]] + '</span><span>' + (r[4].length > 0 ? "+ prep" : "") + '</span></div>' +
+        '<div class="card-body">' +
+          '<h4>' + r[1] + '</h4>' +
+          '<p>' + r[2] + '</p>' +
+          '<div class="links"><a class="main" href="' + base + r[3] + '" target="_blank" rel="noopener">Open →</a>' + extra + '</div>' +
+        '</div>' +
+      '</article>';
+  }
+  document.getElementById("cards").innerHTML = html;
+  document.getElementById("count").textContent = shown + " of " + resources.length + " resources";
+  document.getElementById("empty").style.display = (shown == 0) ? "block" : "none";
+}
+
+function pickStage(stage) {
+  currentStage = stage;
+  let chips = document.querySelectorAll(".chip");
+  for (let i = 0; i < chips.length; i++) {
+    if (chips[i].dataset.stage == stage) { chips[i].classList.add("on"); }
+    else { chips[i].classList.remove("on"); }
+  }
+  showCards();
+}
+
+let chipButtons = document.querySelectorAll(".chip");
+for (let i = 0; i < chipButtons.length; i++) {
+  chipButtons[i].addEventListener("click", function () { pickStage(this.dataset.stage); });
+}
+
+let stageButtons = document.querySelectorAll(".stage");
+for (let i = 0; i < stageButtons.length; i++) {
+  stageButtons[i].addEventListener("click", function () {
+    pickStage(this.dataset.stage);
+    document.getElementById("library").scrollIntoView();
+  });
+}
+
+document.getElementById("search").addEventListener("input", showCards);
+
+showCards();
+</script>
+</body>
+</html>
