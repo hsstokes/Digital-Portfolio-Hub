@@ -59,6 +59,8 @@ h2::before{content:"";width:5px;height:.9em;background:var(--pink);flex:none}
 .workshop p{flex:1;min-width:240px}
 .small{font-size:12px;color:var(--concrete)}
 .dropin-side .small{color:#bbb}
+.btn-soon{background:var(--warm-mid);color:var(--ink);border-color:var(--warm-mid)!important;box-shadow:none!important;cursor:default}
+.btn-soon:hover{transform:none}
 
 /* ---------- ROUTE ---------- */
 .route{display:grid;grid-template-columns:repeat(6,1fr);border:2px solid var(--ink);background:#fff}
@@ -215,8 +217,8 @@ footer{margin:56px 0 0;padding:22px 0 40px;border-top:3px solid var(--ink);font-
           <p style="margin-top:10px">Have your files open, or bring a list of questions.</p>
         </div>
         <div>
-          <a class="btn" id="bookBtn" href="#" target="_blank" rel="noopener">Book a drop-in →</a>
-          <p class="small" style="margin-top:12px">Log in with your UAL account.</p>
+          <span class="btn btn-soon">Booking opens with the first term</span>
+          <p class="small" style="margin-top:12px">Drop-ins will be booked through Moodle, with your UAL login.</p>
         </div>
       </div>
     </div>
@@ -306,10 +308,6 @@ footer{margin:56px 0 0;padding:22px 0 40px;border-top:3px solid var(--ink);font-
 <div class="lightbox" id="lightbox"><img alt=""></div>
 
 <script>
-// PASTE YOUR BOOKING PAGE LINK HERE (e.g. Microsoft Bookings)
-let bookingLink = "https://arts.seats.cloud/angular/#/lectures/details/6284394";
-document.getElementById("bookBtn").href = bookingLink;
-
 let base = "https://hsstokes.github.io/";
 
 // stage, title, what it is, main link, extra links, example image, caption (student name)
