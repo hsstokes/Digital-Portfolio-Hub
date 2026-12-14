@@ -124,6 +124,20 @@ h2::before{content:"";width:5px;height:.9em;background:var(--pink);flex:none}
 .s-compose span{color:var(--blue)} .s-research span{color:var(--gold)} .s-present span{color:var(--ink)}
 .empty{display:none;padding:30px;border:2px dashed var(--concrete);text-align:center;color:var(--concrete)}
 
+/* ---------- EXHIBITION ---------- */
+.expo{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:28px}
+.piece{margin:0;background:#fff;border:2px solid var(--ink);padding:14px 14px 0;box-shadow:6px 6px 0 var(--warm-mid)}
+.piece img{width:100%;display:block;cursor:zoom-in;border:1px solid var(--warm-mid)}
+.piece figcaption{padding:12px 2px 14px;font-size:12px;line-height:1.5}
+.piece figcaption b{display:block;font-family:'DM Serif Display',serif;font-weight:400;font-size:19px}
+.piece figcaption a{color:var(--teal)}
+.expo-empty{grid-column:1/-1;border:2px dashed var(--ink);background:#fff;padding:48px 28px;text-align:center}
+.expo-empty .big{font-family:'DM Serif Display',serif;font-size:34px;line-height:1.1}
+.expo-empty p{max-width:520px;margin:12px auto 0;color:#444}
+.lightbox{position:fixed;inset:0;background:rgba(26,26,26,.9);display:none;align-items:center;justify-content:center;z-index:50;cursor:zoom-out;padding:24px}
+.lightbox.on{display:flex}
+.lightbox img{max-width:100%;max-height:100%;border:3px solid #fff}
+
 /* ---------- TOOLKIT ---------- */
 .toolkit{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:2px solid var(--ink)}
 .tool{padding:24px 20px;text-decoration:none;border-right:2px solid var(--ink);background:#fff;transition:background .15s}
@@ -249,6 +263,14 @@ footer{margin:56px 0 0;padding:22px 0 40px;border-top:3px solid var(--ink);font-
     <div class="empty" id="empty">No resources match. Try another word.</div>
   </section>
 
+  <!-- EXHIBITION -->
+  <div class="rule"></div>
+  <section id="exhibition">
+    <h2>Exhibition</h2>
+    <p class="sub">Selected strong work made with these resources, chosen by Heidi. Shown with each student's permission.</p>
+    <div class="expo" id="expo"></div>
+  </section>
+
   <!-- TOOLKIT -->
   <div class="rule"></div>
   <section id="toolkit">
@@ -281,6 +303,7 @@ footer{margin:56px 0 0;padding:22px 0 40px;border-top:3px solid var(--ink);font-
     <span>Resources open in a new tab</span>
   </footer>
 </main>
+<div class="lightbox" id="lightbox"><img alt=""></div>
 
 <script>
 // PASTE YOUR BOOKING PAGE LINK HERE (e.g. Microsoft Bookings)
@@ -446,6 +469,45 @@ for (let i = 0; i < stageButtons.length; i++) {
 document.getElementById("search").addEventListener("input", showCards);
 
 showCards();
+
+// ---------- EXHIBITION ----------
+// To add a piece: save the image in the images folder,
+// then add one line below: ["file name", "Student name", "Course", "Lesson folder"]
+// Example: ["expo-jane-doe.jpg", "Jane Doe", "BA Fashion Design", "Monoprint-Techniques-and-Digital-Development/"],
+let exhibition = [
+];
+
+function showExhibition() {
+  let box = document.getElementById("expo");
+  if (exhibition.length == 0) {
+    box.innerHTML = '<div class="expo-empty"><div class="big">Opening soon</div><p>Strong work from taster workshops and drop-ins will be selected for this exhibition. Make something experimental — it could be here.</p></div>';
+    return;
+  }
+  let html = "";
+  for (let i = 0; i < exhibition.length; i++) {
+    let e = exhibition[i];
+    let lessonName = "";
+    for (let j = 0; j < resources.length; j++) {
+      if (resources[j][3] == e[3]) { lessonName = resources[j][1]; }
+    }
+    html = html + '<figure class="piece"><img class="zoom" src="images/' + e[0] + '" alt="Work by ' + e[1] + '" loading="lazy">' +
+      '<figcaption><b>' + e[1] + '</b>' + e[2] +
+      (lessonName != "" ? ' · <a href="' + base + e[3] + '" target="_blank" rel="noopener">' + lessonName + '</a>' : '') +
+      '</figcaption></figure>';
+  }
+  box.innerHTML = html;
+}
+showExhibition();
+
+// click an exhibition image to enlarge it
+let lightbox = document.getElementById("lightbox");
+document.getElementById("expo").addEventListener("click", function (event) {
+  if (event.target.classList.contains("zoom")) {
+    lightbox.querySelector("img").src = event.target.src;
+    lightbox.classList.add("on");
+  }
+});
+lightbox.addEventListener("click", function () { lightbox.classList.remove("on"); });
 </script>
 </body>
 </html>
